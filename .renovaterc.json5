@@ -52,8 +52,8 @@
       automerge: false,
     },
     {
-      description: "Talos: merging only bumps the pinned version in git - the live nodes don't change until `just talos upgrade` is run manually. Automerging would let the pinned version drift ahead of what's actually running.",
-      matchPackageNames: ["siderolabs/talos"],
+      description: "Talos/Kubernetes: merging only bumps the pinned version in topf.yaml - the live nodes don't change until `topf upgrade` / `topf upgrade-k8s` is run manually. Automerging would let the pinned version drift ahead of what's actually running.",
+      matchPackageNames: ["siderolabs/talos", "ghcr.io/siderolabs/kubelet"],
       automerge: false,
     },
     {
