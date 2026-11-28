@@ -6,6 +6,11 @@ on:
   pull_request:
     branches:
       - main
+  # Renovate's branch automerge (`:automergeBranch`) needs a status check on the
+  # branch itself; without one it waits prNotPendingHours, then opens a PR.
+  push:
+    branches:
+      - renovate/**
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.number || github.ref }}
@@ -28,7 +33,9 @@ jobs:
           patterns: kubernetes/**/*
 
   flate:
-    if: ${{ needs.filter.outputs.changed-files != '[]' }}
+    # Always run on push: the filter diffs before..after, which is meaningless
+    # across Renovate's force-push rebases and could skip Flate (false green).
+    if: ${{ github.event_name == 'push' || needs.filter.outputs.changed-files != '[]' }}
     needs: filter
     name: Flate
     runs-on: ubuntu-latest
