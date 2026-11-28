@@ -146,7 +146,7 @@ spec:
                     - icon: si-cloudflare-#F38020
                       href: https://dash.cloudflare.com/
                 - Openrouter:
-                    - icon: openrouter.svg
+                    - icon: si-openrouter-#E2E8F0
                       href: https://openrouter.ai/workspaces/default
           services.yaml: |
             - Home Automation:
