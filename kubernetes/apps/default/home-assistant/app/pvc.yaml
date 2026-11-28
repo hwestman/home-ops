@@ -35,8 +35,12 @@ spec:
 # home-assistant-pvc so its growth doesn't crowd the actual config/recorder
 # state. Deliberately no recurring-job labels (excluded from offsite
 # backup - large, re-derivable/non-critical, same reasoning as
-# frigate-media) and single-replica (see
-# ../../../longhorn-system/longhorn/app/storageclass-single-replica.yaml).
+# frigate-media). Created single-replica (see
+# ../../../longhorn-system/longhorn/app/storageclass-single-replica.yaml), but
+# the live Longhorn volume was patched to numberOfReplicas: 2 (2026-11-28):
+# home-assistant can't start without this mount, so one node reboot took HA
+# down. storageClassName is immutable; if this PVC is ever recreated, use
+# `longhorn` (2 replicas) instead.
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
