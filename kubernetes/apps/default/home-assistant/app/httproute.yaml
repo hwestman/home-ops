@@ -7,7 +7,8 @@ metadata:
     gethomepage.dev/enabled: "true"
     gethomepage.dev/name: "Home Assistant"
     gethomepage.dev/description: "Home automation"
-    gethomepage.dev/group: "Home"
+    gethomepage.dev/group: "Home Automation"
+    gethomepage.dev/weight: "10"
     gethomepage.dev/icon: "home-assistant.svg"
     gethomepage.dev/pod-selector: "app=home-assistant"
 spec:
@@ -31,7 +32,8 @@ metadata:
     gethomepage.dev/enabled: "true"
     gethomepage.dev/name: "Home Assistant Code"
     gethomepage.dev/description: "VS Code for Home Assistant config"
-    gethomepage.dev/group: "Home"
+    gethomepage.dev/group: "Tools"
+    gethomepage.dev/weight: "10"
     gethomepage.dev/icon: "vscode.svg"
     gethomepage.dev/pod-selector: "app=home-assistant"
 spec:
@@ -55,7 +57,8 @@ metadata:
     gethomepage.dev/enabled: "true"
     gethomepage.dev/name: "ESPHome"
     gethomepage.dev/description: "ESPHome device management"
-    gethomepage.dev/group: "Home"
+    gethomepage.dev/group: "Home Automation"
+    gethomepage.dev/weight: "30"
     gethomepage.dev/icon: "esphome.svg"
     gethomepage.dev/pod-selector: "app=home-assistant"
 spec:

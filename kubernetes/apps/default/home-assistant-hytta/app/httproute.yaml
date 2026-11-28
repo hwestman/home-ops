@@ -7,7 +7,8 @@ metadata:
     gethomepage.dev/enabled: "true"
     gethomepage.dev/name: "Home Assistant (Hytta)"
     gethomepage.dev/description: "Home automation - cabin"
-    gethomepage.dev/group: "Home"
+    gethomepage.dev/group: "Home Automation"
+    gethomepage.dev/weight: "20"
     gethomepage.dev/icon: "home-assistant.svg"
     gethomepage.dev/pod-selector: "app=home-assistant-hytta"
 spec:
@@ -31,7 +32,8 @@ metadata:
     gethomepage.dev/enabled: "true"
     gethomepage.dev/name: "Home Assistant (Hytta) Code"
     gethomepage.dev/description: "VS Code for Home Assistant (Hytta) config"
-    gethomepage.dev/group: "Home"
+    gethomepage.dev/group: "Tools"
+    gethomepage.dev/weight: "20"
     gethomepage.dev/icon: "vscode.svg"
     gethomepage.dev/pod-selector: "app=home-assistant-hytta"
 spec:

@@ -7,7 +7,8 @@ metadata:
     gethomepage.dev/enabled: "true"
     gethomepage.dev/name: "Hermes"
     gethomepage.dev/description: "AI agent dashboard"
-    gethomepage.dev/group: "Home"
+    gethomepage.dev/group: "Tools"
+    gethomepage.dev/weight: "30"
     gethomepage.dev/icon: "mdi-robot"
     gethomepage.dev/pod-selector: "app=hermes"
 spec:

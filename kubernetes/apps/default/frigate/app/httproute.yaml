@@ -7,7 +7,8 @@ metadata:
     gethomepage.dev/enabled: "true"
     gethomepage.dev/name: "Frigate"
     gethomepage.dev/description: "NVR with realtime object detection"
-    gethomepage.dev/group: "Home"
+    gethomepage.dev/group: "Home Automation"
+    gethomepage.dev/weight: "60"
     gethomepage.dev/icon: "frigate.svg"
     gethomepage.dev/pod-selector: "app=frigate"
 spec:
