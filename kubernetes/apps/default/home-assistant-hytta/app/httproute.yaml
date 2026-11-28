@@ -27,6 +27,13 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
   name: hytta-code
+  annotations:
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/name: "Home Assistant (Hytta) Code"
+    gethomepage.dev/description: "VS Code for Home Assistant (Hytta) config"
+    gethomepage.dev/group: "Home"
+    gethomepage.dev/icon: "vscode.svg"
+    gethomepage.dev/pod-selector: "app=home-assistant-hytta"
 spec:
   hostnames:
     - "hytta-code.${SECRET_DOMAIN}"

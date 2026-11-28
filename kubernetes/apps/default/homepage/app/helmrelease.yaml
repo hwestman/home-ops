@@ -119,7 +119,7 @@ spec:
                     - icon: github.svg
                       href: https://github.com/
                 - Cloudflare:
-                    - icon: cloudflare.svg
+                    - icon: si-cloudflare-#F38020
                       href: https://dash.cloudflare.com/
                 - Openrouter:
                     - icon: openrouter.svg

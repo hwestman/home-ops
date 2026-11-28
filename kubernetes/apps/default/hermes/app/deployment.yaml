@@ -100,8 +100,10 @@ spec:
           imagePullPolicy: IfNotPresent
           args:
             - dashboard
+            # Non-loopback bind engages Hermes' own auth gate (basic auth
+            # below); also behind Cloudflare Access when reached externally.
             - --host
-            - 127.0.0.1
+            - 0.0.0.0
             - --no-open
           env:
             - name: TZ
@@ -110,15 +112,29 @@ spec:
               value: "1000"
             - name: HERMES_GID
               value: "1000"
+            - name: HERMES_DASHBOARD_PUBLIC_URL
+              value: https://hermes.${SECRET_DOMAIN}
+            - name: HERMES_DASHBOARD_BASIC_AUTH_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: hermes-secrets
+                  key: HERMES_DASHBOARD_BASIC_AUTH_USERNAME
+            - name: HERMES_DASHBOARD_BASIC_AUTH_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: hermes-secrets
+                  key: HERMES_DASHBOARD_BASIC_AUTH_PASSWORD
+            - name: HERMES_DASHBOARD_BASIC_AUTH_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: hermes-secrets
+                  key: HERMES_DASHBOARD_BASIC_AUTH_SECRET
           ports:
             - containerPort: 9119
               name: dashboard
               protocol: TCP
-          # tcpSocket probes connect via the Pod IP, which can never reach
-          # a listener bound to 127.0.0.1 only (deliberate — see the
-          # --host 127.0.0.1 arg above) — that crash-looped this container
-          # on liveness failures. exec runs inside the container's own
-          # netns instead, so it can actually reach loopback.
+          # exec probes (not tcpSocket) date from the 127.0.0.1-only bind;
+          # still valid with 0.0.0.0, which includes loopback.
           readinessProbe:
             exec:
               command:
