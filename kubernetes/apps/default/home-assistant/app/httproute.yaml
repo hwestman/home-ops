@@ -20,6 +20,20 @@ spec:
     - name: envoy-external
       namespace: network
   rules:
+    # Tesla Fleet API requires the public key at this exact path; HA serves it from /config/www/tesla/
+    - matches:
+        - path:
+            type: Exact
+            value: /.well-known/appspecific/com.tesla.3p.public-key.pem
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /local/tesla/com.tesla.3p.public-key.pem
+      backendRefs:
+        - name: home-assistant
+          port: 8123
     - backendRefs:
         - name: home-assistant
           port: 8123

@@ -52,6 +52,11 @@
       automerge: false,
     },
     {
+      description: "mariadb: only offer LTS lines (X.3 / X.3.Y) - rolling releases like 13.1 are skipped entirely, so the next PR is 13.3.",
+      matchPackageNames: ["mariadb"],
+      allowedVersions: "/^\\d+\\.3(\\.\\d+)?$/",
+    },
+    {
       description: "Talos/Kubernetes: merging only bumps the pinned version in topf.yaml - the live nodes don't change until `topf upgrade` / `topf upgrade-k8s` is run manually. Automerging would let the pinned version drift ahead of what's actually running.",
       matchPackageNames: ["siderolabs/talos", "ghcr.io/siderolabs/kubelet"],
       automerge: false,
