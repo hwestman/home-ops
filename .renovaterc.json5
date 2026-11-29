@@ -1,7 +1,10 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: ["github>home-operations/renovate-presets#12.0.0"],
+  timezone: "Europe/Oslo",
   schedule: ["every weekend"],
+  // Automerges land before the Sunday 20:00 ntfy digest (observability/update-digest).
+  automergeSchedule: ["* 0-18 * * 0,6"],
   lockFileMaintenance: {
     enabled: true,
     schedule: ["before 3am on the first day of the month"],
@@ -44,6 +47,19 @@
       description: "Automerge patches and digests once checks pass",
       matchUpdateTypes: ["patch", "digest"],
       automerge: true,
+    },
+    {
+      description: "Automerge minors for packages at >=1.0 (semver minor = non-breaking). 0.x minors can break and stay manual. 3-day soak before merge.",
+      matchUpdateTypes: ["minor"],
+      matchCurrentVersion: "!/^v?0\\./",
+      minimumReleaseAge: "3 days",
+      automerge: true,
+    },
+    {
+      description: "Hold list - minors need a human: Home Assistant (monthly breaking changes), Frigate, Cilium (never skip a minor, read upgrade notes).",
+      matchPackageNames: ["/home-assistant/", "/frigate/", "/cilium/"],
+      matchUpdateTypes: ["minor", "major"],
+      automerge: false,
     },
     {
       description: "mariadb minor/major changes the pinned tag's version line (e.g. 12.3->12.4 or ->13.x) and needs manual LTS/scratch-test review - never automerge those. Digest-only rebuilds of the same pinned tag don't trigger mariadb-upgrade's version-jump logic and stay automergeable via the rule above.",

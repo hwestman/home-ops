@@ -1,0 +1,20 @@
+---
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: flux-reconcile
+spec:
+  groups:
+    - name: flux.rules
+      rules:
+        - alert: FluxResourceNotReady
+          # Catches failed (auto)merged upgrades: Flux rolling back a failed
+          # HelmRelease upgrade, a Kustomization that won't apply, a source
+          # that can't fetch. Suspended resources are ignored.
+          expr: max by (kind, exported_namespace, name, reason) (flux_resource_info{ready!="True", suspended="False"}) > 0
+          for: 15m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Flux {{ $labels.kind }} {{ $labels.exported_namespace }}/{{ $labels.name }} not ready."
+            description: "Not ready for 15 minutes (reason: {{ $labels.reason }}). Check `flux get {{ $labels.kind | toLower }}s -n {{ $labels.exported_namespace }}`."

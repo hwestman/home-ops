@@ -1,0 +1,52 @@
+---
+# Weekly ntfy summary: what Renovate automerged in the last 7 days, what's
+# waiting for manual review, and whether Flux has everything applied.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: update-digest
+spec:
+  schedule: "0 20 * * 0"
+  timeZone: Europe/Oslo
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65534
+          containers:
+            - name: digest
+              image: python:3.13-alpine
+              command: ["python3", "/scripts/digest.py"]
+              env:
+                - name: REPO
+                  value: hwestman/home-ops
+                - name: NTFY_URL
+                  value: http://ntfy.observability.svc.cluster.local/w11-alerts-fb8ee5f603f53a225b733a74
+                - name: VM_URL
+                  value: http://vmsingle-victoria-metrics-k8s-stack.observability.svc.cluster.local:8428
+                - name: NTFY_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: update-digest
+                      key: NTFY_TOKEN
+              resources:
+                requests:
+                  cpu: 10m
+                  memory: 32Mi
+                limits:
+                  memory: 128Mi
+              volumeMounts:
+                - name: script
+                  mountPath: /scripts
+          volumes:
+            - name: script
+              configMap:
+                name: update-digest-script

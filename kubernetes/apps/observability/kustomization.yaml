@@ -15,4 +15,5 @@ resources:
   - ./pi-hosts/ks.yaml
   - ./snmp-exporter/ks.yaml
   - ./unifi-poller/ks.yaml
+  - ./update-digest/ks.yaml
   - ./victoria-metrics-k8s-stack/ks.yaml
