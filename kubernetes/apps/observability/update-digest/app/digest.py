@@ -29,8 +29,17 @@ since = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
 merged = search(f"repo:{REPO} is:pr is:merged author:app/renovate merged:>={since}")
 waiting = search(f"repo:{REPO} is:pr is:open author:app/renovate")
 
-lines = [f"Automerged this week ({len(merged)}):"]
-lines += [f"  • {p['title']}" for p in merged] or ["  (none)"]
+# Search can't tell who merged; the per-PR endpoint can (renovate[bot] = automerge).
+auto, manual = [], []
+for p in merged:
+    who = (get(f"{GH}/repos/{REPO}/pulls/{p['number']}").get("merged_by") or {}).get("login", "")
+    (auto if who.startswith("renovate") else manual).append(p)
+
+lines = [f"Automerged ({len(auto)}):"]
+lines += [f"  • {p['title']}" for p in auto] or ["  (none)"]
+if manual:
+    lines += ["", f"Merged by hand ({len(manual)}):"]
+    lines += [f"  • {p['title']}" for p in manual]
 lines += ["", f"Waiting for manual review ({len(waiting)}):"]
 lines += [f"  • #{p['number']} {p['title']}" for p in waiting] or ["  (none)"]
 
@@ -51,7 +60,7 @@ req = urllib.request.Request(
     method="POST",
     headers={
         "Authorization": "Bearer " + os.environ["NTFY_TOKEN"],
-        "Title": f"Weekly updates: {len(merged)} merged, {len(waiting)} waiting",
+        "Title": f"Weekly updates: {len(auto)} automerged, {len(waiting)} waiting",
         "Tags": "warning" if trouble else "package",
         "Priority": "default" if (trouble or waiting) else "low",
     },

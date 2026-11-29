@@ -5,8 +5,17 @@ metadata:
   name: pool
 spec:
   allowFirstLastIPs: "No"
+  # Explicit ranges only - not the whole /24, so a new LoadBalancer Service
+  # can't land on a device's IP. Every Service here pins its IP via
+  # lbipam.cilium.io/ips. .71 = Talos kube-API VIP (not Cilium), .75-.77 =
+  # nodes. .226 has a live DHCP lease from another device - keep it out.
+  # Both ranges sit inside the EdgeRouter's DHCP pool (.38-.243); see
+  # home-cluster-target-state.md, Network.
   blocks:
-    - cidr: "192.168.1.0/24"
+    - start: "192.168.1.72" # envoy-internal
+      stop: "192.168.1.74" # .73 k8s-gateway, .74 envoy-external
+    - start: "192.168.1.222" # unifi
+      stop: "192.168.1.225" # .223 mosquitto, .224-.225 spare
 ---
 apiVersion: cilium.io/v2alpha1
 kind: CiliumL2AnnouncementPolicy
