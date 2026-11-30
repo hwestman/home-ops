@@ -19,3 +19,4 @@ resources:
   - ./mariadb/ks.yaml
   - ./mosquitto/ks.yaml
   - ./unifi/ks.yaml
+  - ./wordpress/ks.yaml
