@@ -7,7 +7,8 @@ spec:
   hostnames:
     - "kph.${SECRET_DOMAIN_ALT}"
   # External only: k8s_gateway serves just ${SECRET_DOMAIN}, so LAN clients
-  # reach this through Cloudflare (and its Access app) too.
+  # reach this through Cloudflare too. Public, no Access app: Jetpack needs
+  # WordPress.com to reach xmlrpc.php and wp-json/ unauthenticated.
   parentRefs:
     - name: envoy-external
       namespace: network
