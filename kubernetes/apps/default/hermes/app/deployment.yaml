@@ -133,24 +133,19 @@ spec:
             - containerPort: 9119
               name: dashboard
               protocol: TCP
-          # exec probes (not tcpSocket) date from the 127.0.0.1-only bind;
-          # still valid with 0.0.0.0, which includes loopback.
+          # tcpSocket, not exec: a python3 exec probe every 5s/15s spawned
+          # inside this container was ~95% of its CPU and tripped
+          # CPUThrottlingHigh against the 500m limit.
           readinessProbe:
-            exec:
-              command:
-                - python3
-                - -c
-                - "import socket; socket.create_connection(('127.0.0.1', 9119), 2).close()"
+            tcpSocket:
+              port: dashboard
             initialDelaySeconds: 10
             periodSeconds: 5
             timeoutSeconds: 3
             failureThreshold: 3
           livenessProbe:
-            exec:
-              command:
-                - python3
-                - -c
-                - "import socket; socket.create_connection(('127.0.0.1', 9119), 2).close()"
+            tcpSocket:
+              port: dashboard
             initialDelaySeconds: 30
             periodSeconds: 15
             timeoutSeconds: 5
