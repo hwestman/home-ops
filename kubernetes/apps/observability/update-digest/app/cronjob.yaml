@@ -23,7 +23,7 @@ spec:
             runAsUser: 65534
           containers:
             - name: digest
-              image: python:3.13-alpine
+              image: python:3.15-alpine
               command: ["python3", "/scripts/digest.py"]
               env:
                 - name: REPO
