@@ -43,6 +43,27 @@ spec:
                 if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') {
                   $_SERVER['HTTPS'] = 'on';
                 }
+            # Imagick's pixel cache isn't bounded by PHP memory_limit; the
+            # image's policy.xml allows 1GiB RAM + 2GiB map per process, so a
+            # 30MP camera upload OOM-killed the pod. Cap it so ImageMagick
+            # spills to its disk cache instead.
+            - name: MAGICK_MEMORY_LIMIT
+              value: 256MiB
+            - name: MAGICK_MAP_LIMIT
+              value: 512MiB
+            # Optional so the pod still starts before the keys are added.
+            - name: SMTP_USER
+              valueFrom:
+                secretKeyRef:
+                  name: wordpress-secrets
+                  key: smtp-user
+                  optional: true
+            - name: SMTP_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: wordpress-secrets
+                  key: smtp-password
+                  optional: true
           ports:
             - containerPort: 80
               name: http
@@ -51,7 +72,7 @@ spec:
               cpu: 50m
               memory: 256Mi
             limits:
-              memory: 768Mi
+              memory: 1536Mi
           readinessProbe:
             tcpSocket:
               port: http
@@ -62,6 +83,9 @@ spec:
             - name: php
               mountPath: /usr/local/etc/php/conf.d/uploads.ini
               subPath: uploads.ini
+            - name: smtp
+              mountPath: /var/www/html/wp-content/mu-plugins/smtp.php
+              subPath: smtp.php
       volumes:
         - name: data
           persistentVolumeClaim:
@@ -69,3 +93,6 @@ spec:
         - name: php
           configMap:
             name: wordpress-php
+        - name: smtp
+          configMap:
+            name: wordpress-smtp

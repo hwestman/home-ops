@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
   - ./secret.sops.yaml
   - ./configmap.yaml
+  - ./configmap-smtp.yaml
   - ./pvc.yaml
   - ./deployment.yaml
   - ./service.yaml

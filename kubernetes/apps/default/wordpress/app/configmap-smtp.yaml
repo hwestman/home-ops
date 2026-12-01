@@ -1,0 +1,30 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: wordpress-smtp
+data:
+  # The image ships no sendmail binary, so wp_mail() fails silently without
+  # this. Proton SMTP tokens only send as the token's own address, hence
+  # From = SMTP_USER.
+  smtp.php: |
+    <?php
+    /* Plugin Name: SMTP via env */
+    add_action('phpmailer_init', function ($m) {
+        $user = getenv('SMTP_USER');
+        $pass = getenv('SMTP_PASSWORD');
+        if (!$user || !$pass) {
+            return;
+        }
+        $m->isSMTP();
+        $m->Host       = getenv('SMTP_HOST') ?: 'smtp.protonmail.ch';
+        $m->Port       = (int) (getenv('SMTP_PORT') ?: 587);
+        $m->SMTPSecure = 'tls';
+        $m->SMTPAuth   = true;
+        $m->Username   = $user;
+        $m->Password   = $pass;
+        $m->setFrom($user, get_bloginfo('name'), false);
+    });
+    add_action('wp_mail_failed', function ($e) {
+        error_log('wp_mail failed: ' . $e->get_error_message());
+    });
