@@ -17,6 +17,7 @@ resources:
   - ./homepage/ks.yaml
   - ./hook-proxy/ks.yaml
   - ./mariadb/ks.yaml
+  - ./minecraft/ks.yaml
   - ./mosquitto/ks.yaml
   - ./unifi/ks.yaml
   - ./wordpress/ks.yaml

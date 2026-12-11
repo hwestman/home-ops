@@ -1,0 +1,63 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: minecraft
+spec:
+  # Bedrock Dedicated Server isn't horizontally scalable.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: minecraft
+  template:
+    metadata:
+      labels:
+        app: minecraft
+    spec:
+      # Switch/console Bedrock clients can't add a custom server by IP - they
+      # only find servers via LAN discovery (UDP broadcast to :19132), which
+      # never reaches a pod through a LoadBalancer Service. hostNetwork puts
+      # BDS on the node's LAN interface so it sees and answers those pings.
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      containers:
+        - name: minecraft
+          image: itzg/minecraft-bedrock-server:2026.12.0
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: minecraft-env
+          # Lets `kubectl attach -it` reach the server console.
+          tty: true
+          stdin: true
+          ports:
+            - containerPort: 19132
+              name: bedrock
+              protocol: UDP
+          startupProbe: &probe
+            exec:
+              command: ["mc-monitor", "status-bedrock", "--host", "127.0.0.1"]
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 30
+          livenessProbe:
+            <<: *probe
+            failureThreshold: 3
+          readinessProbe:
+            <<: *probe
+            failureThreshold: 2
+          resources:
+            requests:
+              cpu: 250m
+              memory: 1Gi
+            limits:
+              memory: 2Gi
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: minecraft-pvc

@@ -1,0 +1,19 @@
+---
+# Server properties as env vars, see
+# https://github.com/itzg/docker-minecraft-bedrock-server#server-properties
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: minecraft-env
+data:
+  EULA: "TRUE"
+  VERSION: "LATEST"
+  SERVER_NAME: "westmans_verden"
+  LEVEL_NAME: "westmans_verden"
+  GAMEMODE: "survival"
+  DIFFICULTY: "normal"
+  MAX_PLAYERS: "10"
+  ONLINE_MODE: "true"
+  ALLOW_CHEATS: "false"
+  # Answer LAN discovery pings so it shows under Friends > LAN Games.
+  ENABLE_LAN_VISIBILITY: "true"

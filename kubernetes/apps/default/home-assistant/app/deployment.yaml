@@ -98,8 +98,10 @@ spec:
               cpu: "1"
               memory: 1Gi
           volumeMounts:
-            - name: esphome
+            # ESPHome configs live in the home-assistant git repo (esphome/)
+            - name: home-assistant
               mountPath: /config
+              subPath: esphome
         - name: ha-code
           image: codercom/code-server:latest
           imagePullPolicy: IfNotPresent
@@ -147,8 +149,6 @@ spec:
           volumeMounts:
             - name: home-assistant
               mountPath: /config
-            - name: esphome
-              mountPath: /config/esphome
             - name: home-assistant-media
               mountPath: /config/media
             - name: github-credentials
@@ -158,9 +158,6 @@ spec:
         - name: home-assistant
           persistentVolumeClaim:
             claimName: home-assistant-pvc
-        - name: esphome
-          persistentVolumeClaim:
-            claimName: esphome-pvc
         - name: home-assistant-media
           persistentVolumeClaim:
             claimName: home-assistant-media-pvc
