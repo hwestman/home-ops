@@ -9,8 +9,8 @@ data:
   EULA: "TRUE"
   TYPE: "VANILLA"
   # Pinned: Java clients must match exactly. The world was converted from
-  # Bedrock to Java 26.3 with Chunker; never go lower than that.
-  VERSION: "26.3"
+  # Bedrock to Java 26.3 with Chunker; upgrading is fine, never downgrade.
+  VERSION: "26.4"
   # The PVC still holds Bedrock's server.properties (server-port=19132).
   SERVER_PORT: "25565"
   # JVM heap; keep below the container memory limit.
