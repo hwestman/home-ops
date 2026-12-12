@@ -15,6 +15,8 @@ data:
   SERVER_PORT: "25565"
   # JVM heap; keep below the container memory limit.
   MEMORY: "2G"
+  # GC tuning (G1, short pauses) to cut tick stutter.
+  USE_AIKAR_FLAGS: "true"
   MOTD: "westmans_verden"
   # Converted from the Bedrock world; lives at /data/westmans_verden.
   LEVEL: "westmans_verden"

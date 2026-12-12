@@ -16,6 +16,18 @@ spec:
       labels:
         app: minecraft
     spec:
+      # The server tick is mostly single-threaded, so per-core speed matters:
+      # prefer w11-1 (i5-11400F) over the 2011/2015 CPUs on w11-2/w11-3, but
+      # still run elsewhere if it's down.
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: kubernetes.io/hostname
+                    operator: In
+                    values: ["w11-1"]
       containers:
         - name: minecraft
           image: itzg/minecraft-server:2026.12.0
@@ -44,8 +56,9 @@ spec:
             failureThreshold: 2
           resources:
             requests:
-              cpu: 500m
-              memory: 2Gi
+              cpu: "1"
+              # Measured ~2.6Gi working set with a 2G heap.
+              memory: 3Gi
             limits:
               memory: 3Gi
           volumeMounts:
