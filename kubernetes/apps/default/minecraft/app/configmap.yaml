@@ -22,5 +22,7 @@ data:
   DIFFICULTY: "normal"
   MAX_PLAYERS: "10"
   ONLINE_MODE: "true"
-  # LAN-only for now; set WHITELIST before any port-forward.
-  ENFORCE_WHITELIST: "false"
+  # Anyone on the LAN may join. Explicit, because the image otherwise leaves
+  # an existing white-list=true in place. Turn on (WHITELIST) before any
+  # port-forward.
+  ENABLE_WHITELIST: "false"
