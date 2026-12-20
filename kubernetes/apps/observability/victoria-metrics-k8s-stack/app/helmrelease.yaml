@@ -116,6 +116,8 @@ spec:
       # specifically to avoid needing etcd's own client certs in-cluster.
       endpoints:
         - 192.168.1.75
+        - 192.168.1.76
+        - 192.168.1.77
       service:
         port: 2381
         targetPort: 2381
@@ -123,10 +125,12 @@ spec:
         spec:
           endpoints:
             - port: http-metrics
+              # Drop etcd histograms except disk (WAL fsync / backend commit)
+              # and peer RTT - the ones the default etcd alerts use, and the
+              # early warning for w11-2/w11-3's old SSDs. ~60 series/member.
               metricRelabelConfigs:
                 - action: drop
-                  sourceLabels: [__name__]
-                  regex: "etcd_.*_bucket"
+                  if: '{__name__=~"etcd_.*_bucket", __name__!~"etcd_disk_(wal_fsync|backend_commit)_duration_seconds_bucket|etcd_network_peer_round_trip_time_seconds_bucket"}'
     # The chart's default kubelet/cadvisor relabeling maps every Kubernetes
     # node label onto every single container-level metric via a blanket
     # labelmap. Talos stamps ~10 verbose extensions.talos.dev/* labels

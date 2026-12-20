@@ -16,18 +16,8 @@ spec:
       labels:
         app: minecraft
     spec:
-      # The server tick is mostly single-threaded, so per-core speed matters:
-      # prefer w11-1 (i5-11400F) over the 2011/2015 CPUs on w11-2/w11-3, but
-      # still run elsewhere if it's down.
-      affinity:
-        nodeAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-            - weight: 100
-              preference:
-                matchExpressions:
-                  - key: kubernetes.io/hostname
-                    operator: In
-                    values: ["w11-1"]
+      # No w11-1 affinity on purpose: w11-1 is memory-bound (frigate, HA,
+      # mariadb, apiserver) and adding this 3Gi pod left it ~1GiB free.
       containers:
         - name: minecraft
           image: itzg/minecraft-server:2026.12.0
