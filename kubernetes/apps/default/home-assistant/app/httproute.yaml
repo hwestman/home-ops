@@ -11,6 +11,8 @@ metadata:
     gethomepage.dev/weight: "10"
     gethomepage.dev/icon: "home-assistant.svg"
     gethomepage.dev/pod-selector: "app=home-assistant"
+    # Otherwise Homepage builds the link from the first rule's path (the Tesla .pem)
+    gethomepage.dev/href: "https://ha.${SECRET_DOMAIN}"
 spec:
   hostnames:
     - "ha.${SECRET_DOMAIN}"
