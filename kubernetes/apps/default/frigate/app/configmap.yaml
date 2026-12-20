@@ -55,6 +55,13 @@ data:
           - rtsp://192.168.1.161:554/s0
         washroom:
           - rtsp://admin:{FRIGATE_WASHROOM_PASSWORD}@192.168.2.118:554/cam/realmonitor?channel=1&subtype=1
+        # Prusa Core One Buddy3D camera (1280x720 H.264, no audio). Mounted
+        # sideways - rotated 270° CW here so every consumer gets the upright
+        # stream. CPU transcode on purpose: FFmpeg 8 (Frigate 0.18+) breaks
+        # go2rtc #hardware transcodes without a device flag, and 720p@23fps
+        # is cheap on the CPU anyway.
+        core_one:
+          - ffmpeg:rtsp://192.168.1.91/live#video=h264#rotate=-90
 
     detect:
       enabled: true
@@ -95,6 +102,23 @@ data:
           mode: active_objects
 
     cameras:
+      # 3D printer cam - live view only (no detection, no recording). Pulls
+      # the rotated go2rtc restream above, not the camera directly.
+      core_one:
+        ffmpeg:
+          inputs:
+            - path: rtsp://127.0.0.1:8554/core_one
+              input_args: preset-rtsp-restream
+              roles:
+                - detect
+        detect:
+          enabled: false
+          width: 360
+          height: 640
+        record:
+          enabled: false
+        snapshots:
+          enabled: false
       driveway:
         ffmpeg:
           inputs:

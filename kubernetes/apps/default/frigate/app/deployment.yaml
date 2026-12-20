@@ -40,7 +40,7 @@ spec:
               name: frigate-configmap
       containers:
         - name: frigate
-          image: ghcr.io/blakeblackshear/frigate:stable-tensorrt
+          image: ghcr.io/blakeblackshear/frigate:0.18.4-tensorrt
           imagePullPolicy: IfNotPresent
           env:
             - name: FRIGATE_MQTT_PASSWORD
