@@ -1,0 +1,23 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: music-assistant
+  annotations:
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/name: "Music Assistant"
+    gethomepage.dev/description: "Music library and speakers"
+    gethomepage.dev/group: "Home Automation"
+    gethomepage.dev/weight: "70"
+    gethomepage.dev/icon: "music-assistant.svg"
+    gethomepage.dev/pod-selector: "app=music-assistant"
+spec:
+  hostnames:
+    - "music.${SECRET_DOMAIN}"
+  parentRefs:
+    - name: envoy-internal
+      namespace: network
+  rules:
+    - backendRefs:
+        - name: music-assistant
+          port: 8095

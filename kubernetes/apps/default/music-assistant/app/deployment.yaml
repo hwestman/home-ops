@@ -1,0 +1,68 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: music-assistant
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: music-assistant
+  template:
+    metadata:
+      labels:
+        app: music-assistant
+    spec:
+      # mDNS discovery, and speakers fetch their audio stream straight from
+      # the pod (port 8097), so it must be on the LAN directly.
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      # The other nodes' CPUs are at or past Music Assistant's supported age.
+      nodeSelector:
+        kubernetes.io/hostname: w11-1
+      containers:
+        - name: music-assistant
+          image: ghcr.io/music-assistant/server:2.11.2
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: TZ
+              value: Europe/Oslo
+          ports:
+            - containerPort: 8095
+              name: http
+              protocol: TCP
+            - containerPort: 8097
+              name: stream
+              protocol: TCP
+          startupProbe:
+            tcpSocket:
+              port: 8095
+            periodSeconds: 10
+            failureThreshold: 30
+          livenessProbe:
+            tcpSocket:
+              port: 8095
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 5
+          readinessProbe:
+            tcpSocket:
+              port: 8095
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+            limits:
+              memory: 2Gi
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: music-assistant

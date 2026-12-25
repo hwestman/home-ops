@@ -19,5 +19,6 @@ resources:
   - ./mariadb/ks.yaml
   - ./minecraft/ks.yaml
   - ./mosquitto/ks.yaml
+  - ./music-assistant/ks.yaml
   - ./unifi/ks.yaml
   - ./wordpress/ks.yaml
