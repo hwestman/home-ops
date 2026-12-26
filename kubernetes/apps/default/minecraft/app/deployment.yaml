@@ -20,7 +20,7 @@ spec:
       # mariadb, apiserver) and adding this 3Gi pod left it ~1GiB free.
       containers:
         - name: minecraft
-          image: itzg/minecraft-server:2026.12.0
+          image: itzg/minecraft-server:2026.12.1
           imagePullPolicy: IfNotPresent
           envFrom:
             - configMapRef:
