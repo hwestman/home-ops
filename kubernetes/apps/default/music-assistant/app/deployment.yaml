@@ -24,7 +24,7 @@ spec:
         kubernetes.io/hostname: w11-1
       containers:
         - name: music-assistant
-          image: ghcr.io/music-assistant/server:2.11.2
+          image: ghcr.io/music-assistant/server:2.11.3
           imagePullPolicy: IfNotPresent
           env:
             - name: TZ
